@@ -1,0 +1,4 @@
+:root { --accent: #503785; --wash: #ebe3fb; --highlight: #ead17d; --paper: #fbf9ff; --panel: #fff; --line: #dfd8ee; }
+.hero::after { border-radius: 23%; transform: rotate(17deg); background: repeating-linear-gradient(90deg, transparent 0 22px, #d2bdf4 24px 29px, transparent 31px 43px); }
+.mark { color: #fff2bd; transform: rotate(-6deg); }
+.feature { border-top-width: 2px; }
