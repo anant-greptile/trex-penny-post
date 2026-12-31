@@ -39,12 +39,14 @@ function view({ path, state, fixtures, fields }) {
   const reviewer = state.role === 'reviewer';
   if (path === '/') {
     const visible = reviewer ? state.claims.filter(claim => claim.status !== 'draft') : state.claims;
+    const approvedTotal = visible.reduce((total, claim) => total + (claim.status === 'approved' ? claim.amount : 0), 0);
     return { title: reviewer ? 'Review queue' : 'My claims', html: hero({
       title: reviewer ? 'Review expense claims.' : 'Expenses in good order.',
       lead: reviewer ? 'Review amounts, request a correction, or approve a completed claim.' : 'Save expenses as drafts and track them through review and approval.',
       action: reviewer ? link('/#claims', 'View review queue', 'button') : link('/claims/new', 'New claim', 'button'),
       detail: `<strong>${cash(fixtures.limit)}</strong><small>Per-claim policy limit</small>`,
-    }) + `<section class="section" id="claims"><h2>${reviewer ? 'Review queue' : 'My claims'}</h2><div class="stack">${visible.map(claim => `
+    }) + `<section class="section" id="claims"><div class="row"><h2>${reviewer ? 'Review queue' : 'My claims'}</h2>
+      ${reviewer ? `<p class="meta">Approved total: ${cash(approvedTotal)}</p>` : ''}</div><div class="stack">${visible.map(claim => `
       <article class="panel row"><div><h3>${esc(claim.title)}</h3><p>${claim.id} · ${esc(claim.category)} · ${cash(claim.amount)}</p></div>
       ${pill(statuses[claim.status], claim.status === 'changes' ? 'attention' : '')}${link('/claims/' + claim.id, 'Open ' + claim.title)}</article>`).join('')}</div></section>` };
   }
