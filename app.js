@@ -101,7 +101,7 @@ function act({ action, state, fixtures, fields }) {
     if (claim.amount > fixtures.limit) throw new Problem(`This claim exceeds the ${cash(fixtures.limit)} policy limit.`);
     claim.status = 'submitted';
   } else if (action === 'request-changes' && reviewable) {
-    claim.note = text(fields, 'note', 'a reviewer note', 400);
+    text(fields, 'note', 'a reviewer note', 400);
     claim.status = 'changes';
   } else if (action === 'approve' && reviewable) {
     claim.status = 'approved';
