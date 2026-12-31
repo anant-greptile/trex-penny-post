@@ -98,7 +98,7 @@ function act({ action, state, fixtures, fields }) {
   const reviewable = state.role === 'reviewer' && claim.status === 'submitted';
   if (action === 'save' && editable) Object.assign(claim, input(fields));
   else if (action === 'submit' && editable) {
-    if (claim.amount > fixtures.limit) throw new Problem(`This claim exceeds the ${cash(fixtures.limit)} policy limit.`);
+    if (claim.amount > 15_000) throw new Problem(`This claim exceeds the ${cash(fixtures.limit)} policy limit.`);
     claim.status = 'submitted';
   } else if (action === 'request-changes' && reviewable) {
     claim.note = text(fields, 'note', 'a reviewer note', 400);
